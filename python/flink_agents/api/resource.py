@@ -130,12 +130,12 @@ class SerializableResource(Resource, ABC):
         return self
 
 
-# Placeholders a declaration puts where a descriptor names its class when the
+# Placeholder a declaration puts where a descriptor names its class when the
 # framework, not the declaration, chooses the implementation. The plan names the
-# implementation when it builds the agent plan.
+# implementation when it builds the agent plan. MCP declarations name the built-in
+# implementation directly instead, because the YAML `type` already fixes the language.
 MODEL_ROUTER_PLACEHOLDER = "MODEL_ROUTER_PLACEHOLDER"
-MCP_SERVER_PLACEHOLDER = "MCP_SERVER_PLACEHOLDER"
-_PLACEHOLDERS = frozenset({MODEL_ROUTER_PLACEHOLDER, MCP_SERVER_PLACEHOLDER})
+_PLACEHOLDERS = frozenset({MODEL_ROUTER_PLACEHOLDER})
 
 
 class ResourceDescriptor(BaseModel):
@@ -498,6 +498,19 @@ class ResourceName:
         # DashScope
         DASHSCOPE = "flink_agents.integrations.rerank_models.dashscope_rerank_model.DashScopeRerankModel"
 
-    # MCP declaration placeholder shared by both languages; the plan names the built-in
-    # implementation class for the declared language when it builds the agent plan.
-    MCP_SERVER = "MCP_SERVER_PLACEHOLDER"
+    # Built-in MCP server implementations named directly by YAML declarations. The
+    # nesting mirrors the rest of this class: a constant declared here names the
+    # Python implementation, and the `Java` nested class names the Java one.
+    class McpServer:
+        """Built-in MCP server implementations named directly by YAML declarations."""
+
+        MCP_SERVER = "flink_agents.integrations.mcp.mcp.MCPServer"
+
+        class Java:
+            """Java implementations of the MCP server."""
+
+            MCP_SERVER = "org.apache.flink.agents.integrations.mcp.MCPServer"
+
+    # In-code declarations (@mcp_server) keep the historical flat name; a Python
+    # agent always runs the Python implementation.
+    MCP_SERVER = McpServer.MCP_SERVER

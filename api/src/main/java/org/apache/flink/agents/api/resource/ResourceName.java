@@ -265,8 +265,7 @@ public final class ResourceName {
         /**
          * Placeholder that {@code ModelRouter.of(...).build()} and the YAML {@code router} alias
          * put where a descriptor names its class. The router resource lives in the plan module, and
-         * the plan names it when it builds the agent plan, as it does for a Java MCP server ({@link
-         * ResourceName#MCP_SERVER}).
+         * the plan names it when it builds the agent plan.
          */
         public static final String MODEL_ROUTER = "MODEL_ROUTER_PLACEHOLDER";
 
@@ -316,10 +315,25 @@ public final class ResourceName {
         private RerankModel() {}
     }
 
-    // ==================== MCP ====================
+    // ==================== MCPServer ====================
+
     /**
-     * Declaration placeholder for the default MCP server in both languages; the plan names the
-     * built-in implementation class for the declared language when it builds providers.
+     * Built-in MCP server implementations named directly by YAML declarations. The nesting mirrors
+     * the rest of this class: a constant declared here names the Java implementation, and the
+     * {@code Python} nested class names the Python one.
      */
-    public static final String MCP_SERVER = "MCP_SERVER_PLACEHOLDER";
+    public static final class McpServer {
+
+        public static final String MCP_SERVER =
+                "org.apache.flink.agents.integrations.mcp.MCPServer";
+
+        /** Python implementations of the MCP server. */
+        public static final class Python {
+            public static final String MCP_SERVER = "flink_agents.integrations.mcp.mcp.MCPServer";
+
+            private Python() {}
+        }
+
+        private McpServer() {}
+    }
 }
